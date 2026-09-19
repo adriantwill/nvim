@@ -256,7 +256,7 @@ do
 
 	if vim.g.have_nerd_font then
 		require("mini.icons").setup()
-		MiniIcons.mock_nvim_web_devicons()
+		require("mini.icons").mock_nvim_web_devicons()
 	end
 
 	require("mini.ai").setup({
@@ -283,18 +283,20 @@ do
 		return "%2l:%-2v"
 	end
 
-	vim.pack.add({ "https://github.com/lukas-reineke/indent-blankline.nvim" })
+	vim.pack.add({ gh("lukas-reineke/indent-blankline.nvim") })
 	require("ibl").setup({})
 
-	vim.pack.add({ "https://github.com/windwp/nvim-autopairs" })
+	vim.pack.add({ gh("windwp/nvim-autopairs") })
 	require("nvim-autopairs").setup({})
 	vim.pack.add({
-		"https://github.com/folke/snacks.nvim",
+		gh("folke/snacks.nvim"),
+		gh("folke/noice.nvim"),
 	})
 
 	require("snacks").setup({
 		scroll = { enabled = true },
 	})
+	require("noice").setup({})
 
 	-- vim.pack.add {
 	--   gh 'hat0uma/csvview.nvim',
@@ -318,9 +320,7 @@ do
 		keymaps = {}, -- See :h diffview-config-keymaps
 	})
 	-- vim.pack.add {
-	--   { src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = vim.version.range '*' },
-	--   'https://github.com/nvim-lua/plenary.nvim',
-	--   'https://github.com/MunifTanjim/nui.nvim',
+	--   { src = 'https://github.com/nvim-neo-tree/neo-tree.nvim', version = vim.version.range '*' }
 	-- }
 	--
 	-- vim.keymap.set('n', '\\', '<Cmd>Neotree reveal<CR>', { desc = 'NeoTree reveal', silent = true })
@@ -343,12 +343,20 @@ do
 		gh("nvim-telescope/telescope.nvim"),
 		gh("nvim-telescope/telescope-ui-select.nvim"),
 	}
+
 	if vim.fn.executable("make") == 1 then
 		table.insert(telescope_plugins, gh("nvim-telescope/telescope-fzf-native.nvim"))
 	end
 
 	-- NOTE: You can install multiple plugins at once
 	vim.pack.add(telescope_plugins)
+
+	--LEETCODE
+	vim.pack.add({
+		gh("MunifTanjim/nui.nvim"),
+		gh("kawre/leetcode.nvim"),
+	})
+	require("leetcode").setup({ lang = "python3" })
 
 	-- See `:help telescope` and `:help telescope.setup()`
 	require("telescope").setup({
@@ -535,7 +543,9 @@ do
 					end
 				end
 
-				client.config.settings.Lua = vim.tbl_deep_extend("force", client.config.settings.Lua, {
+				local lua_settings = client.config.settings.Lua
+				---@cast lua_settings table
+				client.config.settings.Lua = vim.tbl_deep_extend("force", lua_settings, {
 					runtime = {
 						version = "LuaJIT",
 						path = { "lua/?.lua", "lua/?/init.lua" },
