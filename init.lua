@@ -47,6 +47,8 @@ do
 end
 
 do
+	vim.api.nvim_create_user_command("W", "write", {})
+
 	vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
 	vim.diagnostic.config({
@@ -271,7 +273,10 @@ do
 		mappings = {
 			add = "ys",
 			delete = "ds",
-			change = "cs",
+			replace = "cs",
+			find = "",
+			find_left = "",
+			highlight = "",
 		},
 	})
 
@@ -290,13 +295,11 @@ do
 	require("nvim-autopairs").setup({})
 	vim.pack.add({
 		gh("folke/snacks.nvim"),
-		gh("folke/noice.nvim"),
 	})
 
 	require("snacks").setup({
 		scroll = { enabled = true },
 	})
-	require("noice").setup({})
 
 	-- vim.pack.add {
 	--   gh 'hat0uma/csvview.nvim',
@@ -350,13 +353,6 @@ do
 
 	-- NOTE: You can install multiple plugins at once
 	vim.pack.add(telescope_plugins)
-
-	--LEETCODE
-	vim.pack.add({
-		gh("MunifTanjim/nui.nvim"),
-		gh("kawre/leetcode.nvim"),
-	})
-	require("leetcode").setup({ lang = "python3" })
 
 	-- See `:help telescope` and `:help telescope.setup()`
 	require("telescope").setup({
@@ -522,7 +518,13 @@ do
 	local servers = {
 		-- clangd = {},
 		biome = {},
-		pyright = {},
+		pyright = {
+			settings = {
+				python = {
+					pythonPath = ".venv/bin/python",
+				},
+			},
+		},
 		rust_analyzer = {},
 		svelte = {},
 		ts_ls = {},
