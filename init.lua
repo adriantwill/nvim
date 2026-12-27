@@ -21,6 +21,11 @@ do
 		vim.o.clipboard = "unnamedplus"
 	end)
 
+	vim.o.shiftwidth = 2
+	vim.o.tabstop = 2
+	vim.o.expandtab = true
+	vim.o.softtabstop = -1
+
 	vim.o.breakindent = true
 	vim.o.linebreak = true
 	vim.o.smoothscroll = true
